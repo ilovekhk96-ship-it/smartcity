@@ -4084,7 +4084,7 @@ function startApp(){
      · 교사: 구글 로그인 → 방 만들기 → 방 코드·QR.  학생: 익명 로그인 → 방 코드 + 팀 이름 + 팀 비밀번호(4자리).
      · 팀 문서 ID = 해시(방 코드 | 팀 이름 | 비밀번호). 같은 세 가지를 입력하면 어느 기기에서든 같은 팀으로 돌아와요.
      · 보내는 값: 팀 이름, 터빈 설계값, 놓은 위치, 점수 요약, 도시 저장본(도로·건물·지형 편집). 개인정보·사진은 보내지 않아요. */
-  var FIREBASE_CONFIG = { apiKey: '', authDomain: '', projectId: '', appId: '' };      // ★ Firebase 콘솔 → 프로젝트 설정 → 내 앱(웹)의 설정 값을 붙여 넣으세요
+  var FIREBASE_CONFIG = { apiKey: 'AIzaSyB6nM4MYepxGZPzDeU1XoVG9zIs9-JtMj8', authDomain: 'smartcity-73b85.firebaseapp.com', projectId: 'smartcity-73b85', appId: '1:1098010502099:web:fdf19232af87cf57094526' };      // ★ Firebase 콘솔 → 프로젝트 설정 → 내 앱(웹)의 설정 값을 붙여 넣으세요
   var FB_VER = '10.14.1', ROOM_KEY = 'wv-room-v1', BASE_KEY = 'wv-base-url', CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', CODE_RE = /^[A-Z0-9]{6}$/, KEEP_DAYS = 14, MAX_SAVES = 5, MAX_CITY = 800000;
   var Cloud = { cfg: window.__FB_CONFIG || FIREBASE_CONFIG, base: window.__FB_BASE || ('https://www.gstatic.com/firebasejs/' + FB_VER + '/'),
     p: null, A: null, F: null, auth: null, db: null, role: null, code: null, teamId: null, docId: null, uid: null, name: '', room: null, teams: [], unsubs: [], hash: '', cityHash: '', autoAt: 0,
