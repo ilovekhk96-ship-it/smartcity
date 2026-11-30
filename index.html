@@ -221,6 +221,15 @@
   /* 학습용 안내 (항상 표시) */
   #notice{position:absolute;left:18px;bottom:16px;width:318px;font-size:11px;line-height:1.6;color:var(--ink-soft);border-left:3px solid var(--teal);padding:2px 0 2px 10px;word-break:keep-all;background:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,0));border-radius:2px}
 
+  .mailLink{color:var(--teal);text-decoration:underline;pointer-events:auto}
+  .privLink{background:none;border:0;padding:0;margin:0;font:inherit;color:var(--teal);text-decoration:underline;cursor:pointer;pointer-events:auto}
+  #privBg{position:fixed;inset:0;z-index:31;background:rgba(23,48,46,.45);display:none;align-items:center;justify-content:center;padding:16px}
+  #privBg.show{display:flex}
+  #privBox{background:#fff;border-radius:18px;padding:20px 20px 16px;width:min(460px,100%);max-height:84vh;overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.3);font-size:13px;line-height:1.7;color:#25403d;word-break:keep-all}
+  #privBox h3{margin:0 0 8px;font-size:17px}
+  #privBox p{margin:0 0 9px}
+  #privBox .pClose{display:block;margin:12px 0 0 auto;border:0;border-radius:10px;background:#1f3b39;color:#fff;font:inherit;padding:8px 18px;cursor:pointer}
+
   /* 오른쪽 컨트롤 (접기) */
   #controls{position:absolute;right:16px;top:50%;transform:translateY(-62%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px;background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;box-shadow:0 2px 10px rgba(23,48,46,.10)}
   .cbtn{width:38px;height:38px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:background .15s,color .15s}
@@ -513,7 +522,18 @@
 <canvas id="lakeView" aria-label="호수 생태 장면"></canvas>
   <div id="lakeHud"><button type="button" id="lakeBack">🏘️ 마을로 돌아가기</button><div id="lakeEco" role="status" aria-live="polite"></div></div>
   <div id="phViewer" role="dialog" aria-modal="true" aria-label="작품 보기"><div class="vb"><span id="phVTitle"></span><button id="phVX" aria-label="닫기">✕</button></div><iframe id="phVFrame" sandbox="allow-scripts allow-modals" referrerpolicy="no-referrer" title="학생 작품"></iframe></div>
-  <div id="notice">이 프로그램은 학습용 시뮬레이션이며 실제 수치와 다릅니다.</div>
+  <div id="notice">이 프로그램은 학습용 시뮬레이션이며 실제 수치와 다릅니다. 교실 방에 입장하면 팀 이름·설계값·점수가 저장돼요. 실명·개인정보는 쓰지 마세요. <button type="button" class="privLink">개인정보 안내</button> · <a class="mailLink" href="mailto:ilovekhk96@gmail.com?subject=%5B%EB%B0%94%EB%9E%8C%EB%A7%88%EC%9D%84%5D%20%EC%9D%98%EA%B2%AC%C2%B7%EB%B6%88%ED%8E%B8%20%EC%A0%9C%EB%B3%B4">불편한 점 보내기</a></div>
+  <div id="privBg" role="dialog" aria-modal="true" aria-label="개인정보 안내"><div id="privBox">
+    <h3>개인정보 안내</h3>
+    <p><b>묻지 않는 정보:</b> 이 앱은 이름·학번·연락처·사진을 입력받지 않아요. 로그인 없이(익명) 입장하고, 팀 이름과 팀 비밀번호(숫자 4자리)만 써요.</p>
+    <p><b>방에 입장하지 않으면</b> 서버로 아무것도 보내지 않고, 저장은 이 기기의 브라우저에만 돼요.</p>
+    <p><b>교실 방에 입장하면</b> 팀 이름, 터빈 설계값(전압·전류 등), 점수 요약, 도시 저장본이 구글 Firebase 서버에 저장되고, 점수 요약은 선생님 화면과 공유돼요. 선생님이 방을 닫으면 삭제돼요.</p>
+    <p><b>작성할 때 주의해요:</b> 팀 이름이나 작품 이름에 실명, 학번, 연락처 같은 개인정보를 쓰지 마세요. 개인정보가 담긴 사진이나 글은 올리지 마세요.</p>
+    <p><b>선생님은</b> 방을 만들 때 구글 계정으로 로그인해요. 로그인 정보는 Firebase 인증에서 처리되고, 방 데이터에는 이메일을 저장하지 않아요.</p>
+    <p style="color:#5a706d;font-size:12px">학교 공식 수업에 쓸 때는 학교의 개인정보 담당 선생님과 확인해 주세요. 이 안내는 정식 개인정보 처리방침을 대신하지 않아요.</p>
+    <p><b>문의·불편한 점:</b> <a class="mailLink" href="mailto:ilovekhk96@gmail.com?subject=%5B%EB%B0%94%EB%9E%8C%EB%A7%88%EC%9D%84%5D%20%EC%9D%98%EA%B2%AC%C2%B7%EB%B6%88%ED%8E%B8%20%EC%A0%9C%EB%B3%B4">ilovekhk96@gmail.com</a> 로 보내 주세요. 메일에도 실명·학번 등 개인정보는 쓰지 마세요.</p>
+    <button type="button" class="pClose">닫기</button>
+  </div></div>
   <nav id="dock" role="tablist" aria-label="화면 선택">
     <button class="tab sonly" role="tab" data-tab="overview" aria-selected="true"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span><span class="lb">소개·설정</span></button>
     <button class="tab sonly" role="tab" data-tab="wind" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></svg></span><span class="lb">풍력 데이터</span></button>
@@ -538,7 +558,7 @@
     <div class="dsec">계정</div>
     <button class="dsw sonly" data-tab="teacher" title="PIN이 필요해요">🔒 교사 화면</button>
     <button class="dsw tonly" data-tab="tback">↩ 학생 화면으로 돌아가기</button>
-    <div class="dfoot"><p class="dnote">이 프로그램은 학습용 시뮬레이션이며 실제 수치와 다릅니다.</p></div>
+    <div class="dfoot"><p class="dnote">이 프로그램은 학습용 시뮬레이션이며 실제 수치와 다릅니다. <button type="button" class="privLink">개인정보 안내</button> · <a class="mailLink" href="mailto:ilovekhk96@gmail.com?subject=%5B%EB%B0%94%EB%9E%8C%EB%A7%88%EC%9D%84%5D%20%EC%9D%98%EA%B2%AC%C2%B7%EB%B6%88%ED%8E%B8%20%EC%A0%9C%EB%B3%B4">불편한 점 보내기</a></p></div>
   </aside>
 
   <section id="panel" aria-label="설명과 설정">
@@ -626,7 +646,7 @@
         <details class="fold" id="infoFold"><summary>안내 <small>시뮬레이션 · 인터넷 · 데이터</small></summary><div class="fbody"><div id="infoBox">
           <p><b>학습용 시뮬레이션</b>이에요. 전력·CO₂·점수는 수업을 위해 단순화한 값이라 실제 발전 설비나 도시와 다릅니다.</p>
           <p><b>인터넷이 필요해요.</b> 처음 열 때 3D 라이브러리(Three.js)와 글꼴을 인터넷에서 받아요. 연결이 없으면 3D 화면이 뜨지 않고, 글꼴만 못 받으면 기본 글꼴로 보여요. 한 번 열린 뒤에는 브라우저에 저장된 파일로 열릴 수 있지만 보장하진 않아요.</p>
-          <p><b>데이터는 기본적으로 이 기기에만</b> 저장돼요. 교실 방에 입장하면 <b>팀 이름·터빈 설계값(전압·전류 등)·점수 요약·도시 저장본</b>이 구글 Firebase 서버에 저장되고(선생님이 방을 닫으면 삭제), 점수 요약은 선생님 화면과 공유돼요. 개인정보와 사진은 보내지 않고, 방에 들어가지 않으면 서버로 아무것도 보내지 않아요.</p>
+          <p><b>데이터는 기본적으로 이 기기에만</b> 저장돼요. <button type="button" class="privLink">개인정보 안내 보기</button> 불편한 점은 <a class="mailLink" href="mailto:ilovekhk96@gmail.com?subject=%5B%EB%B0%94%EB%9E%8C%EB%A7%88%EC%9D%84%5D%20%EC%9D%98%EA%B2%AC%C2%B7%EB%B6%88%ED%8E%B8%20%EC%A0%9C%EB%B3%B4">ilovekhk96@gmail.com</a> 로 알려 주세요. 교실 방에 입장하면 <b>팀 이름·터빈 설계값(전압·전류 등)·점수 요약·도시 저장본</b>이 구글 Firebase 서버에 저장되고(선생님이 방을 닫으면 삭제), 점수 요약은 선생님 화면과 공유돼요. 개인정보와 사진은 보내지 않고, 방에 들어가지 않으면 서버로 아무것도 보내지 않아요.</p>
         </div></div></details>
         <div class="grp" id="grpStart">
           <span class="lbl">시작 방식 (바뀌면 새 도시가 만들어져요)</span>
@@ -2839,17 +2859,17 @@ function startApp(){
 
   /* ---- 설정 패널 ---- */
   /* 확인창: 브라우저 기본 확인창이 막힌 환경(앱 미리보기 등)에서는 화면 안 확인창을 써요 */
-  function askYes(msg, yes){
+  function askYes(msg, yes, no){
     var t0 = performance.now(), ok = false, blocked = false;
     try { ok = window.confirm(msg); blocked = !ok && performance.now() - t0 < 40; } catch (e) { blocked = true; }
     if (ok) { yes(); return; }
-    if (!blocked) return;
+    if (!blocked) { if (no) no(); return; }
     var bg = document.createElement('div'); bg.id = 'askBg';
     bg.innerHTML = '<div id="askBox" role="alertdialog" aria-modal="true"><div id="askMsg"></div><div class="askBtns"><button type="button" class="askNo">취소</button><button type="button" class="askYes">확인</button></div></div>';
     bg.querySelector('#askMsg').textContent = msg;
     function close(){ document.removeEventListener('keydown', onKey, true); bg.remove(); }
     function onKey(e){ if (e.key === 'Escape') { e.stopPropagation(); close(); } }
-    bg.querySelector('.askNo').addEventListener('click', close);
+    bg.querySelector('.askNo').addEventListener('click', function(){ close(); if (no) no(); });
     bg.querySelector('.askYes').addEventListener('click', function(){ close(); yes(); });
     bg.addEventListener('click', function(e){ if (e.target === bg) close(); });
     document.addEventListener('keydown', onKey, true); document.body.appendChild(bg); bg.querySelector('.askYes').focus();
@@ -4063,6 +4083,17 @@ function startApp(){
   window.addEventListener('online', function(){ offMsg('인터넷에 다시 연결됐어요.'); });
   if (navigator.onLine === false) setTimeout(function(){ offMsg('인터넷 연결이 없어요. 글꼴이 기본 글꼴로 보일 수 있어요.'); }, 800);
 
+  /* ================= 개인정보 안내 ================= */
+  (function(){
+    var bg = document.getElementById('privBg');
+    function show(v){ bg.classList.toggle('show', v); }
+    document.addEventListener('click', function(e){
+      if (e.target.closest && e.target.closest('.privLink')) { e.preventDefault(); show(true); return; }
+      if (e.target === bg || (e.target.closest && e.target.closest('#privBox .pClose'))) show(false);
+    });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && bg.classList.contains('show')) show(false); });
+  })();
+
   /* ================= 시작 ================= */
   window.addEventListener('resize', function(){ layout(); });
   if (window.ResizeObserver) new ResizeObserver(layout).observe(stage);
@@ -4526,6 +4557,14 @@ document.querySelectorAll('#phScn button').forEach(function(bt, k){ bt.querySele
     await F.setDoc(roomRef(code), { ownerUid: u.uid, createdAt: Date.now(), expireAt: expireDate(), open: true, settings: JSON.stringify(Settings) });
     Cloud.role = 'teacher'; Cloud.code = code; saveSession({ role: 'teacher', code: code, uid: u.uid }); Cloud.teacherWatch(); return code;
   };
+  Cloud.teacherOwned = async function(){
+    var u = await Cloud.load();
+    if (!u || u.isAnonymous) u = (await Cloud.A.signInWithPopup(Cloud.auth, new Cloud.A.GoogleAuthProvider())).user;
+    Cloud.uid = u.uid; var F = Cloud.F, out = [];
+    try { var q = await F.getDocs(F.query(F.collection(Cloud.db, 'rooms'), F.where('ownerUid', '==', u.uid))); q.forEach(function(d){ var o = d.data(); out.push({ code: d.id, at: o.createdAt || 0 }); }); } catch (e) {}
+    out.sort(function(a, b){ return b.at - a.at; }); return out;
+  };
+  Cloud.teacherResume = function(code){ Cloud.role = 'teacher'; Cloud.code = code; saveSession({ role: 'teacher', code: code, uid: Cloud.uid }); Cloud.teacherWatch(); };
   Cloud.teacherWatch = function(){
     var F = Cloud.F, code = Cloud.code; stopSubs(); watchGrid(code); watchWorks(code);
     Cloud.unsubs.push(F.onSnapshot(teamsRef(code), function(snap){ Cloud.teams = []; snap.forEach(function(d){ var o = d.data(); o.id = d.id; Cloud.teams.push(o); }); renderLive(); }, function(e){ setRtMsg(cloudErr(e), true); }));
@@ -4633,7 +4672,12 @@ document.querySelectorAll('#phScn button').forEach(function(bt, k){ bt.querySele
   $('smClose').addEventListener('click', closeSaveModal);
   $('rtCreate').addEventListener('click', async function(){
     var btn = $('rtCreate'); btn.disabled = true; setRtMsg('로그인하는 중…');
-    try { if (location.protocol === 'file:' && !window.__FB_BASE) throw new Error('이 파일을 인터넷 주소(https)로 올려서 열어야 구글 로그인이 돼요.'); await Cloud.teacherCreate(); setRtMsg(''); toast('방을 만들었어요.'); }
+    try { if (location.protocol === 'file:' && !window.__FB_BASE) throw new Error('이 파일을 인터넷 주소(https)로 올려서 열어야 구글 로그인이 돼요.'); var old = await Cloud.teacherOwned();
+      if (old.length) { var oc = old[0].code, d = new Date(old[0].at), ds = (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+        btn.disabled = false; setRtMsg('');
+        askYes('이전에 만든 방 ' + oc + '(' + ds + ')이 있어요. 이어서 쓸까요?\n[확인] 이전 방 이어서 쓰기\n[취소] 새 방 만들기', function(){ Cloud.teacherResume(oc); toast('이전 방을 다시 열었어요.'); }, function(){ btn.disabled = true; Cloud.teacherCreate().then(function(){ setRtMsg(''); toast('방을 만들었어요.'); }).catch(function(e){ setRtMsg(cloudErr(e), true); }).then(function(){ btn.disabled = false; }); });
+        return; }
+      await Cloud.teacherCreate(); setRtMsg(''); toast('방을 만들었어요.'); }
     catch (e) { setRtMsg(cloudErr(e), true); } btn.disabled = false;
   });
   $('rtUrl').addEventListener('input', function(){ try { localStorage.setItem(BASE_KEY, $('rtUrl').value.trim()); } catch (e) {} renderTeacherRoom(); });
