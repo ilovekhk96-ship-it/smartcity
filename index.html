@@ -221,6 +221,16 @@
   /* 학습용 안내 (항상 표시) */
   #notice{position:absolute;left:18px;bottom:16px;width:318px;font-size:11px;line-height:1.6;color:var(--ink-soft);border-left:3px solid var(--teal);padding:2px 0 2px 10px;word-break:keep-all;background:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,0));border-radius:2px}
 
+  /* 하단 안내 바: 지도 영역 아래에 따로 깔려요 */
+  html{overflow:hidden;background:#e7f0ee}
+  body{position:absolute;left:0;right:0;top:0;bottom:var(--lg);height:auto;overflow:visible;transform:translateZ(0)}
+  :root{--lg:30px}
+  #legalBar{position:absolute;left:0;right:0;top:100%;height:var(--lg);display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px;background:rgba(255,255,255,.82);border-top:1px solid rgba(23,48,46,.12);font-size:11.5px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;z-index:30}
+  #legalBar .lt{overflow:hidden;text-overflow:ellipsis;min-width:0}
+  #legalBar .sep{opacity:.5;flex:none}
+  #legalBar button.privLink{line-height:1.2}
+  #legalBar .privLink,#legalBar .mailLink{font-size:11.5px;flex:none}
+  @media (max-width:640px){ :root{--lg:58px} #legalBar{white-space:normal;flex-wrap:wrap;justify-content:center;gap:0 8px;line-height:1.3;font-size:10.5px;padding:2px 10px} #legalBar .lt{flex:1 1 100%;text-align:center;white-space:normal} #legalBar .privLink,#legalBar .mailLink{font-size:10.5px} }
   .mailLink{color:var(--teal);text-decoration:underline;pointer-events:auto}
   .privLink{background:none;border:0;padding:0;margin:0;font:inherit;color:var(--teal);text-decoration:underline;cursor:pointer;pointer-events:auto}
   #privBg{position:fixed;inset:0;z-index:31;background:rgba(23,48,46,.45);display:none;align-items:center;justify-content:center;padding:16px}
@@ -522,7 +532,7 @@
 <canvas id="lakeView" aria-label="호수 생태 장면"></canvas>
   <div id="lakeHud"><button type="button" id="lakeBack">🏘️ 마을로 돌아가기</button><div id="lakeEco" role="status" aria-live="polite"></div></div>
   <div id="phViewer" role="dialog" aria-modal="true" aria-label="작품 보기"><div class="vb"><span id="phVTitle"></span><button id="phVX" aria-label="닫기">✕</button></div><iframe id="phVFrame" sandbox="allow-scripts allow-modals" referrerpolicy="no-referrer" title="학생 작품"></iframe></div>
-  <div id="notice">이 프로그램은 학습용 시뮬레이션이며 실제 수치와 다릅니다. 교실 방에 입장하면 팀 이름·설계값·점수가 저장돼요. 실명·개인정보는 쓰지 마세요. <button type="button" class="privLink">개인정보 안내</button> · <a class="mailLink" href="mailto:ilovekhk96@gmail.com?subject=%5B%EB%B0%94%EB%9E%8C%EB%A7%88%EC%9D%84%5D%20%EC%9D%98%EA%B2%AC%C2%B7%EB%B6%88%ED%8E%B8%20%EC%A0%9C%EB%B3%B4">불편한 점 보내기</a></div>
+  <div id="legalBar"><span class="lt">학습용 시뮬레이션이며 실제 수치와 다릅니다 · 교실 방 입장 시 팀 이름·설계값·점수가 저장돼요 · 실명·개인정보는 쓰지 마세요</span><span class="sep">·</span><button type="button" class="privLink">개인정보 안내</button><span class="sep">·</span><a class="mailLink" href="mailto:ilovekhk96@gmail.com?subject=%5B%EB%B0%94%EB%9E%8C%EB%A7%88%EC%9D%84%5D%20%EC%9D%98%EA%B2%AC%C2%B7%EB%B6%88%ED%8E%B8%20%EC%A0%9C%EB%B3%B4">불편한 점 보내기</a></div>
   <div id="privBg" role="dialog" aria-modal="true" aria-label="개인정보 안내"><div id="privBox">
     <h3>개인정보 안내</h3>
     <p><b>묻지 않는 정보:</b> 이 앱은 이름·학번·연락처·사진을 입력받지 않아요. 로그인 없이(익명) 입장하고, 팀 이름과 팀 비밀번호(숫자 4자리)만 써요.</p>
